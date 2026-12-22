@@ -27,7 +27,7 @@ export declare const listKeysNow: (adapter: StorageAdapter) => readonly string[]
 export declare const writeKey: (adapter: StorageAdapter, key: string, value: string) => boolean | Promise<boolean>;
 /** `true` once the adapter accepted the removal, synchronously when it can. */
 export declare const removeKey: (adapter: StorageAdapter, key: string) => boolean | Promise<boolean>;
-export interface HydratingStore {
+interface HydratingStore {
     /** Synchronous view the session machine reads through. */
     store: SessionStore;
     /** Resolves once every key has been read from the adapter. */
@@ -40,3 +40,4 @@ export interface HydratingStore {
  * value: a `reset()` must not be undone by a slow read of the old identity.
  */
 export declare const createHydratingStore: (adapter: StorageAdapter, keys: readonly string[]) => HydratingStore;
+export {};

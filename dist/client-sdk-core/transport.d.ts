@@ -44,16 +44,6 @@ export type FetchLike = (url: string, init: {
  * units and undercounts non-ASCII text up to threefold.
  */
 export declare const utf8Length: (text: string) => number;
-/** Stamped on the first row delivered after events were dropped: how many. */
-export declare const DROPPED_EVENTS_KEY = "app.sdk.dropped_events";
-/**
- * Names the sending SDK on every upload, `<package>/<version>`: the input
- * for the intake gateway's per-SDK request label (a separate change), which
- * can then count a request by SDK even when it rejects it before the key is
- * known. The gateway's CORS allow-list admits it, so a browser preflight
- * passes.
- */
-export declare const SDK_HEADER = "x-sazabi-sdk";
 export interface TransportOptions {
     /** Full OTLP logs endpoint, e.g. `https://<key>.<region>.intake.<domain>/v1/logs`. */
     url: string;

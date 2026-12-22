@@ -31,7 +31,7 @@ transformIgnorePatterns: [
 
 ## Get your intake URL
 
-Sign in to Sazabi, go to **Settings > Log streams**, choose **Sazabi React Native SDK**, and click **Add**. Sazabi shows your complete intake URL at the top of the setup screen.
+Run `sazabi log-sources create sazabi_react_native_sdk --mode manual` and copy the intake URL it prints.
 
 That URL is all the SDK needs. It embeds a write-only public key, which is why it is safe to ship in your app bundle: it can write telemetry into your project and never read from it.
 
@@ -62,7 +62,9 @@ export default function App() {
   useEffect(() => trackNavigation(navigationRef), [navigationRef]);
   return (
     <SazabiRoot>
-      <NavigationContainer ref={navigationRef}>{/* screens */}</NavigationContainer>
+      <NavigationContainer ref={navigationRef}>
+        {/* screens */}
+      </NavigationContainer>
     </SazabiRoot>
   );
 }
@@ -72,30 +74,30 @@ export default function App() {
 
 `init()` takes one object. Only `serviceName` and `intakeUrl` are needed; every other option has a default.
 
-| Option | Default | What it does |
-|--------|---------|--------------|
-| `intakeUrl` | none | Your intake URL from the setup screen, with or without `/v1/logs` |
-| `serviceName` | required | The name your app's events are filed under |
-| `serviceVersion` | none | Your app version, such as the marketing version or a git SHA |
-| `environment` | none | Deployment environment, such as `production` |
-| `storage` | none | Key-value store for sessions across launches, the crash outbox, and the saved queue (see [Crashes](#crashes)). Without it, a session lasts one launch |
-| `publicKey` | from `intakeUrl` | Set only for a proxy or custom endpoint whose hostname carries no key |
-| `consent` | none | Function returning `true` or a promise of it; capture waits until it resolves `true` and stays off on `false` |
-| `network.capture` | `true` | Record `fetch` and `XMLHttpRequest` calls |
-| `network.propagateTraceContext` | `true` | Inject `traceparent` into outgoing requests |
-| `network.allowlist` | every request | Hosts that get `traceparent` (see [Correlate with your backend](#correlate-with-your-backend)) |
-| `network.redactQueryParams` | built-in list | Extra query parameter names to redact (see [Captured URLs](#captured-urls)) |
-| `network.requestIdHeaders` | `["x-request-id", "cf-ray", "x-vercel-id", "x-amz-cf-id", "fly-request-id"]` | Response headers to read a request id from, recorded as `app.network.request_id`; set `[]` to turn this off |
-| `network.sampledFlag` | `false` | Mark SDK-started traces as sampled (`-01`) for backends that sample on the parent's flag |
-| `console.capture` | `true` | Mirror console output |
-| `console.levels` | `["error", "warn"]` | Console levels to mirror |
-| `pointer.capture` | `true` | Record touches and the taps derived from them |
-| `errors.unhandledRejections` | `true` | Track unhandled promise rejections (see [Other crash reporters](#other-crash-reporters)) |
-| `errors.previousRejectionTracker` | none | Another library's rejection tracker to keep running |
-| `beforeSend` | none | Edit or drop each event before it is queued (see [Edit or drop events](#edit-or-drop-events)) |
-| `flushIntervalMs` | `5000` | How often batches are sent |
-| `maxBatchBytes` | `57344` | Soft cap on each request body, in bytes |
-| `maxQueuedEvents` | `500` | Events held while the intake is unreachable, at most 1 MiB |
+| Option                            | Default                                                                      | What it does                                                                                                                                          |
+| --------------------------------- | ---------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `intakeUrl`                       | none                                                                         | Your intake URL from the setup screen, with or without `/v1/logs`                                                                                     |
+| `serviceName`                     | required                                                                     | The name your app's events are filed under                                                                                                            |
+| `serviceVersion`                  | none                                                                         | Your app version, such as the marketing version or a git SHA                                                                                          |
+| `environment`                     | none                                                                         | Deployment environment, such as `production`                                                                                                          |
+| `storage`                         | none                                                                         | Key-value store for sessions across launches, the crash outbox, and the saved queue (see [Crashes](#crashes)). Without it, a session lasts one launch |
+| `publicKey`                       | from `intakeUrl`                                                             | Set only for a proxy or custom endpoint whose hostname carries no key                                                                                 |
+| `consent`                         | none                                                                         | Function returning `true` or a promise of it; capture waits until it resolves `true` and stays off on `false`                                         |
+| `network.capture`                 | `true`                                                                       | Record `fetch` and `XMLHttpRequest` calls                                                                                                             |
+| `network.propagateTraceContext`   | `true`                                                                       | Inject `traceparent` into outgoing requests                                                                                                           |
+| `network.allowlist`               | every request                                                                | Hosts that get `traceparent` (see [Correlate with your backend](#correlate-with-your-backend))                                                        |
+| `network.redactQueryParams`       | built-in list                                                                | Extra query parameter names to redact (see [Captured URLs](#captured-urls))                                                                           |
+| `network.requestIdHeaders`        | `["x-request-id", "cf-ray", "x-vercel-id", "x-amz-cf-id", "fly-request-id"]` | Response headers to read a request id from, recorded as `app.network.request_id`; set `[]` to turn this off                                           |
+| `network.sampledFlag`             | `false`                                                                      | Mark SDK-started traces as sampled (`-01`) for backends that sample on the parent's flag                                                              |
+| `console.capture`                 | `true`                                                                       | Mirror console output                                                                                                                                 |
+| `console.levels`                  | `["error", "warn"]`                                                          | Console levels to mirror                                                                                                                              |
+| `pointer.capture`                 | `true`                                                                       | Record touches and the taps derived from them                                                                                                         |
+| `errors.unhandledRejections`      | `true`                                                                       | Track unhandled promise rejections (see [Other crash reporters](#other-crash-reporters))                                                              |
+| `errors.previousRejectionTracker` | none                                                                         | Another library's rejection tracker to keep running                                                                                                   |
+| `beforeSend`                      | none                                                                         | Edit or drop each event before it is queued (see [Edit or drop events](#edit-or-drop-events))                                                         |
+| `flushIntervalMs`                 | `5000`                                                                       | How often batches are sent                                                                                                                            |
+| `maxBatchBytes`                   | `57344`                                                                      | Soft cap on each request body, in bytes                                                                                                               |
+| `maxQueuedEvents`                 | `500`                                                                        | Events held while the intake is unreachable, at most 1 MiB                                                                                            |
 
 The package also exports `log()` and `addEvent()` for your own rows, `identify()` and `reset()` for users, `flush()` to send now, and `shutdown()` to stop capture and restore everything the SDK patched.
 
@@ -103,17 +105,17 @@ The package also exports `log()` and `addEvent()` for your own rows, `identify()
 
 Every event carries `session.id`, a per-launch `session.window_id`, `session.distinct_id`, and the current screen, so one user's activity reads as a single ordered timeline. The `app.event_type` attribute names the kind:
 
-| `app.event_type` | Contents |
-|------------------|----------|
-| `navigation` | Screen changes from your navigation container: route name, pathname, param keys (never values) |
-| `pointer` | One episode per touch from down to up: coordinates, distance, duration, pressure, concurrent touches, a shared gesture id, and a once-per-second path sample; long touches emit partial rows every ten seconds. A touch a native scroll view takes over ends there with `app.pointer.ended_by: cancel` |
-| `click` / `rage_click` | Taps derived from short, still touches, named from `sazabiName`, `accessibilityLabel`, or `testID` (`app.widget.name`), and the rapid repeat taps that signal frustration |
-| `error` | JavaScript errors with `exception.type`, `exception.message`, and `exception.stacktrace`; `app.error.kind` is `uncaught`, `fatal`, or `unhandledrejection`. `fatal` and `uncaught` are React Native's own `isFatal` flag: a development build reports an uncaught error as fatal even though the red box keeps the app alive. A render error caught by `<SazabiRoot>` is always `fatal`. One row per error: the `console.error` line React Native prints for it is not recorded again as a `log` row |
-| `network` | Every `fetch` and `XMLHttpRequest` call with method, status, and duration, plus the trace context injected into it; sensitive query parameters are redacted in `url.full` (see [Captured URLs](#captured-urls)). Uploads to the Sazabi intake are never rows, and in development neither is traffic to the Metro dev server (LogBox symbolication, bundle status) |
-| `log` | Mirrored `console.error` / `console.warn` output, plus anything you send with `log()` |
-| `custom` | Marks you add with `addEvent()` |
-| `lifecycle` | The app going to the background and coming back |
-| `sdk_health` | The SDK's own delivery trouble, once per condition per launch (see [SDK health](#sdk-health)) |
+| `app.event_type`       | Contents                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `navigation`           | Screen changes from your navigation container: route name, pathname, param keys (never values)                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `pointer`              | One episode per touch from down to up: coordinates, distance, duration, pressure, concurrent touches, a shared gesture id, and a once-per-second path sample; long touches emit partial rows every ten seconds. A touch a native scroll view takes over ends there with `app.pointer.ended_by: cancel`                                                                                                                                                                                               |
+| `click` / `rage_click` | Taps derived from short, still touches, named from `sazabiName`, `accessibilityLabel`, or `testID` (`app.widget.name`), and the rapid repeat taps that signal frustration                                                                                                                                                                                                                                                                                                                            |
+| `error`                | JavaScript errors with `exception.type`, `exception.message`, and `exception.stacktrace`; `app.error.kind` is `uncaught`, `fatal`, or `unhandledrejection`. `fatal` and `uncaught` are React Native's own `isFatal` flag: a development build reports an uncaught error as fatal even though the red box keeps the app alive. A render error caught by `<SazabiRoot>` is always `fatal`. One row per error: the `console.error` line React Native prints for it is not recorded again as a `log` row |
+| `network`              | Every `fetch` and `XMLHttpRequest` call with method, status, and duration, plus the trace context injected into it; sensitive query parameters are redacted in `url.full` (see [Captured URLs](#captured-urls)). Uploads to the Sazabi intake are never rows, and in development neither is traffic to the Metro dev server (LogBox symbolication, bundle status)                                                                                                                                    |
+| `log`                  | Mirrored `console.error` / `console.warn` output, plus anything you send with `log()`                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `custom`               | Marks you add with `addEvent()`                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `lifecycle`            | The app going to the background and coming back                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `sdk_health`           | The SDK's own delivery trouble, once per condition per launch (see [SDK health](#sdk-health))                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ## Correlate with your backend
 
@@ -123,7 +125,11 @@ By default the SDK injects a W3C `traceparent` header into every request your ap
 init({
   // …
   network: {
-    allowlist: ["api.example.com", ".internal.example.com", /^https:\/\/edge-\d+\.example\.net\//],
+    allowlist: [
+      "api.example.com",
+      ".internal.example.com",
+      /^https:\/\/edge-\d+\.example\.net\//,
+    ],
   },
 });
 ```
@@ -232,12 +238,12 @@ Native crashes, ANRs, and app-start metrics are not captured, and release-build 
 
 Events are batched and posted every five seconds, and whenever the app leaves the foreground. What the SDK does with a batch depends on the intake's answer:
 
-| Intake answer | What the SDK does |
-|---------------|-------------------|
-| 2xx | Done |
+| Intake answer                                   | What the SDK does                                                                                                                                                                                        |
+| ----------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 2xx                                             | Done                                                                                                                                                                                                     |
 | 408, 429, 5xx, network error, no answer in 30 s | Keeps the batch and retries with exponential backoff (1 s doubling to a 60 s cap, with jitter), or after `Retry-After` when that is longer (up to 5 minutes). `flush()` sends nothing during the backoff |
-| 413 | Splits the batch in half and sends each half; a single event that is still too large is dropped. If the first half gets a retryable answer, the second half waits out the same backoff |
-| Any other 4xx (400, 401, 403, 404, ...) | Drops the batch; it is never retried |
+| 413                                             | Splits the batch in half and sends each half; a single event that is still too large is dropped. If the first half gets a retryable answer, the second half waits out the same backoff                   |
+| Any other 4xx (400, 401, 403, 404, ...)         | Drops the batch; it is never retried                                                                                                                                                                     |
 
 Delivery is at least once: a batch that timed out may have been accepted and is sent again.
 

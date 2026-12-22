@@ -1,8 +1,5 @@
 import type { SdkHealthReporter, Transport } from "./client-sdk-core/index.js";
 import type { StorageAdapter } from "./types.js";
-export declare const OUTBOX_INDEX_KEY = "sazabi.outbox.index";
-/** Stamped on every record of a stashed batch; a re-sent copy carries the same value. */
-export declare const OUTBOX_REPLAY_ID_KEY = "app.outbox.id";
 /**
  * Route the outbox's health reports to the running instance. Set before
  * `loadOutbox`, so what the first read discards is reported on this launch.

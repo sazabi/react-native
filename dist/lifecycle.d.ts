@@ -1,10 +1,10 @@
 import type { ClientEvent } from "./client-sdk-core/index.js";
-export interface LifecycleCaptureOptions {
+interface LifecycleCaptureOptions {
     emit(event: ClientEvent): void;
     /** The app is leaving the foreground: the mobile unload flush point. */
     onBackground(): void;
 }
-export interface LifecycleCaptureHandle {
+interface LifecycleCaptureHandle {
     teardown(): void;
 }
 /**
@@ -14,3 +14,4 @@ export interface LifecycleCaptureHandle {
  * while the OS still allows network activity.
  */
 export declare const installLifecycleCapture: (options: LifecycleCaptureOptions) => LifecycleCaptureHandle;
+export {};

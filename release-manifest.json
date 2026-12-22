@@ -1,8 +1,8 @@
 {
-  "sourceSha": "c329dd890d59c0c64a52d9a86971a5ae754243da",
-  "sourceRunId": "41945415049",
-  "builtAt": "2026-11-05T01:01:07Z",
-  "distSha256": "ff41bea52e4b0f98babc7d9ff56604ac84c00e695f2bac88a4db33aa1baef93c",
+  "sourceSha": "4a4672c41491f2a051299649bacf6dbe4c5c3305",
+  "sourceRunId": "50999434607",
+  "builtAt": "2026-12-22T07:22:48Z",
+  "distSha256": "801e9f4f19cf0cdfa68517d39d43c1cd0ecb209c786d4f504d1206ebc2361dbd",
   "baseVersion": "0.1.1",
   "syncFiles": [
     "dist",
@@ -10,5 +10,6 @@
     "README.md",
     "release-manifest.json"
   ],
+  "releaseGraphHash": "739a5784b4d6f82b05c730104ed2c3a1d230003b618fba4978babfa058fe5e73",
   "version": "0.1.1"
 }

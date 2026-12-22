@@ -1,4 +1,4 @@
-import type { PointerTarget, PointerTracker } from "./client-sdk-core/index.js";
+import type { PointerTracker } from "./client-sdk-core/index.js";
 import { Component, createElement, type ReactNode } from "react";
 /**
  * Touch capture for the pointer-episode tracker. `<SazabiRoot>` is a plain
@@ -8,7 +8,6 @@ import { Component, createElement, type ReactNode } from "react";
  * are dropped, never queued.
  */
 export declare const setActiveTracker: (tracker: PointerTracker | undefined) => void;
-export declare const describeFiberTarget: (targetInstance: unknown) => PointerTarget | undefined;
 /**
  * Wrap the app's root in this once, outside every other component. It
  * renders a single full-size `View` with touch observers, and is the error
